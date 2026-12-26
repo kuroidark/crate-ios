@@ -121,9 +121,8 @@ final class CrateJITHelper: NSObject, NSExtensionRequestHandling {
     }
 
     #if canImport(StikJIT)
-    /// LocalDevVPN's address with the port crate found, which crate, in front
-    /// with Local Network access, can look up where this extension may not.
-    /// Without one, StikJIT's own: it looks, and falls back to 49152.
+    /// LocalDevVPN's address with the port crate probed. Without one,
+    /// StikJIT discovers a port itself, falling back to 49152.
     private static func configuration(_ request: [AnyHashable: Any], log: (String) -> Void) -> StikJIT.Configuration {
         guard let port = request["port"] as? Int, let rsdPort = UInt16(exactly: port), rsdPort > 0 else {
             return .default

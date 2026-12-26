@@ -30,8 +30,7 @@ final class JITSetup {
     private(set) var pairing = Pairing.idle
     /// Nil while checking.
     private(set) var tunnel: LocalDevVPN.Tunnel?
-    /// The port the Remote Pairing service answered on, for the helper, when
-    /// it isn't the usual one (LocalDevVPN.Check.portForHelper).
+    /// The port the Remote Pairing service answered on, for the helper.
     private var port: UInt16?
     private(set) var preparation = Preparation.idle
     var importError: String?

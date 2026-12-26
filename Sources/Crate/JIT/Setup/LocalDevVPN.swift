@@ -35,12 +35,10 @@ enum LocalDevVPN {
         var tunnel: Tunnel
         var port: UInt16?
 
-        /// The port for the helper to use instead of looking for one itself:
-        /// only one found by looking, when the usual one didn't answer. When
-        /// the usual one did, StikJIT's own search and fallback stay as they
-        /// were.
+        /// Use the probed port in the helper, including the usual one, so
+        /// StikJIT doesn't discover a different device's service.
         var portForHelper: UInt16? {
-            guard tunnel == .up, let port, port != RemotePairingPort.usual else { return nil }
+            guard tunnel == .up, let port else { return nil }
             return port
         }
     }
